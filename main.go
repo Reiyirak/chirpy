@@ -23,9 +23,9 @@ func main() {
 
 	mux := http.NewServeMux()
 	mux.Handle("/app/", apiCfg.middlewareMetricsInc(http.StripPrefix("/app", appHandler)))
-	mux.HandleFunc("/healthz", handlerReadiness)
-	mux.HandleFunc("/metrics", apiCfg.handlerHits)
-	mux.HandleFunc("/reset", apiCfg.handlerHitsReset)
+	mux.HandleFunc("GET /healthz", handlerReadiness)
+	mux.HandleFunc("GET /metrics", apiCfg.handlerHits)
+	mux.HandleFunc("POST /reset", apiCfg.handlerHitsReset)
 
 	server := &http.Server{
 		Handler: mux,
